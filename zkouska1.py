@@ -20,6 +20,24 @@
 def prevod_na_znamky(body):
     znamky = []
 
+    for cislo in body:
+        if cislo < 0 or cislo > 100:
+            znamky.append("neplatne")
+        elif cislo >= 90:
+            znamky.append("A")
+        elif cislo >= 80:
+            znamky.append("B")
+        elif cislo >= 70:
+            znamky.append("C")
+        elif cislo >= 60:
+            znamky.append("D")
+        elif cislo >= 50:
+            znamky.append("E")
+        else:
+            znamky.append("F")
+        
+
+
     # ZDE DOPLŇTE VÁŠ KÓD
 
     return znamky
