@@ -38,7 +38,7 @@ URL_UZIVATEL = "https://jsonplaceholder.typicode.com/users/{}"
 def stahni_json(url):
     response = requests.get(url)
     if response.status_code != 200:
-       raise ValueError(f"Server vratil kod {response.status_code}")
+       raise ValueError
     return response.json()
     # ZDE DOPLŇTE VÁŠ KÓD
     return None
