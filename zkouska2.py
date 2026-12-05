@@ -36,12 +36,22 @@ URL_UZIVATEL = "https://jsonplaceholder.typicode.com/users/{}"
 
 
 def stahni_json(url):
+    response = requests.get(url)
+    if response.status_code != 200:
+       raise ValueError(f"Server vratil kod {response.status_code}")
+    return response.json()
     # ZDE DOPLŇTE VÁŠ KÓD
     return None
 
 
 def zpracuj_uzivatele(id_uzivatele):
-    vysledek = {}
+    data = stahni_json(URL_UZIVATEL.format(id_uzivatele))
+    vysledek = {
+        "jmeno": data["name"],
+        "email": data["email"],
+        "telefon": data["phone"],
+        "spolecnost": data["company"]["name"]
+    }
 
     # ZDE DOPLŇTE VÁŠ KÓD
 
@@ -49,6 +59,8 @@ def zpracuj_uzivatele(id_uzivatele):
 
 
 def uloz_do_souboru(data, nazev_souboru):
+    with open(nazev_souboru, "w", encoding="utf-8") as f:
+        f.write(json.dumps(data))
     # ZDE DOPLŇTE VÁŠ KÓD
     pass
 
