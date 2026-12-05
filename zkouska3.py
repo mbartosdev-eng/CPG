@@ -33,11 +33,32 @@ class Vozidlo:
 
 
 class Auto(Vozidlo):
+    def __init__(self, nazev, cena_za_den, pocet_mist):
+        super().__init__(nazev, cena_za_den)
+        self.pocet_mist = pocet_mist
+
+    def cena_pujceni(self, pocet_dni):
+        cena = super().cena_pujceni(pocet_dni)
+        if pocet_dni >= 7:
+            cena = cena * 0.9
+        return cena
+
+    def __str__(self):
+        return f"Auto {self.nazev}, {self.pocet_mist} mist, {self.cena_za_den} Kc/den"
     # ZDE DOPLŇTE VÁŠ KÓD
     pass
 
 
 class Dodavka(Vozidlo):
+    def __init__(self, nazev, cena_za_den, nosnost):
+        super().__init__(nazev, cena_za_den)
+        self.nosnost = nosnost
+
+    def cena_pujceni(self, pocet_dni):
+        return super().cena_pujceni(pocet_dni) + 500
+
+    def __str__(self):
+        return f"Dodavka {self.nazev}, nosnost {self.nosnost} kg, {self.cena_za_den} Kc/den"
     # ZDE DOPLŇTE VÁŠ KÓD
     pass
 
